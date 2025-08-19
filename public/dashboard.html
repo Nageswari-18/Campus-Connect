@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campus Connect Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="https://img.icons8.com/color/48/000000/university.png"/>
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-light: #e3f0fd;
+      --accent: #1976d2;
+      --white: #fff;
+      --gray: #f5f7fa;
+      --text: #222b45;
+      --muted: #6c757d;
+      --shadow: 0 6px 32px rgba(44, 62, 80, 0.10);
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--primary-light);
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      color: var(--white);
+      padding: 1rem 2rem;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: 0 2px 12px rgba(21,101,192,0.08);
+    }
+    .navbar-title {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar-title img {
+      width: 38px;
+      height: 38px;
+      vertical-align: middle;
+    }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .home-link {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 6px 18px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .home-link:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .menu-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .menu-icon span {
+      height: 4px;
+      background: var(--white);
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: 0.2s;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem 2rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .welcome-title {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-align: left;
+      margin-bottom: 1.2rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .welcome-title img {
+      width: 40px;
+      height: 40px;
+      vertical-align: middle;
+    }
+    .dashboard-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .dashboard-card {
+      flex: 1 1 220px;
+      min-width: 220px;
+      max-width: 260px;
+      background: var(--primary-light);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(21,101,192,0.07);
+      padding: 1.3rem 1rem 1rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.2s, background 0.2s;
+      position: relative;
+      border: 2px solid transparent;
+    }
+    .dashboard-card:hover, .dashboard-card.active {
+      background: #e8f1fc;
+      box-shadow: 0 4px 16px rgba(21,101,192,0.13);
+      border: 2px solid var(--primary);
+    }
+    .dashboard-card img {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.5rem;
+    }
+    .dashboard-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .dashboard-card-desc {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .section {
+      margin-bottom: 2.5rem;
+      display: none;
+      animation: fadeIn 0.4s;
+    }
+    .section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: var(--gray);
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(26, 115, 232, 0.04);
+      color: #34495e;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .item-meta {
+      font-size: 0.95em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .item-desc {
+      font-size: 0.97em;
+      color: #444;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .input-row input, .input-row textarea {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #cfd8dc;
+      border-radius: 5px;
+      font-size: 1em;
+      background: #f7fafd;
+      transition: border 0.2s;
+    }
+    .input-row input:focus, .input-row textarea:focus {
+      border: 1.5px solid var(--primary);
+      outline: none;
+      background: #fff;
+    }
+    .input-row textarea {
+      resize: vertical;
+      min-height: 38px;
+      max-height: 120px;
+    }
+    button[type="submit"] {
+      padding: 10px 24px;
+      background: linear-gradient(90deg, var(--primary) 60%, var(--accent) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.08);
+      transition: background 0.2s;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, var(--accent) 60%, var(--primary) 100%);
+    }
+    .success {
+      color: #155724;
+      background: #d4edda;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      text-align: center;
+      border: 1px solid #b7dfc8;
+    }
+    .error {
+      color: #721c24;
+      background: #f8d7da;
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      text-align: center;
+      border: 1px solid #f5c6cb;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      margin-top: 2.5rem;
+      letter-spacing: 0.5px;
+      background: var(--primary-light);
+      padding: 1.2rem 0 0.7rem 0;
+      border-top: 1px solid #e3e3e3;
+    }
+    .footer a {
+      color: #1976d2;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title img {
+      width: 28px;
+      height: 28px;
+      vertical-align: middle;
+    }
+    .history-list {
+      margin-top: 1.2rem;
+      background: #f7fafd;
+      border-radius: 7px;
+      padding: 1rem;
+      box-shadow: 0 1px 4px rgba(26, 115, 232, 0.04);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .history-list li {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: #f1f7fd;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.98rem;
+      color: #333;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1rem 0.5rem;
+      }
+      .input-row {
+        flex-direction: column;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 1rem 0.7rem;
+      }
+      .navbar-title {
+        font-size: 1.3rem;
+      }
+      .dashboard-grid {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <span class="navbar-title">
+      <img src="https://img.icons8.com/color/48/000000/university.png" alt="Campus Connect Logo"/>
+      Campus Connect
+    </span>
+    <div class="navbar-actions">
+      <a href="#" class="home-link" onclick="showSection('home')">Home</a>
+      <div class="menu-icon" id="menuIcon" title="Menu">
+        <span style="width: 28px;"></span>
+        <span style="width: 20px;"></span>
+        <span style="width: 28px;"></span>
+      </div>
+    </div>
+  </div>
+  <!-- Main Content -->
+  <div class="container">
+    <div class="welcome-title">
+      <img src="https://img.icons8.com/fluency/48/000000/handshake.png" alt="Welcome"/>
+      Welcome to the <b>Campus Connect</b>
+    </div>
+    <!-- Dashboard Cards -->
+    <div class="dashboard-grid" id="dashboardGrid">
+      <div class="dashboard-card" onclick="showSection('lostItemsSection')">
+        <img src="https://img.icons8.com/color/96/000000/lost-and-found.png" alt="Lost Items"/>
+        <div class="dashboard-card-title">Lost Items</div>
+        <div class="dashboard-card-desc">Report or view lost items</div>
+      </div>
+      <div class="dashboard-card" onclick="showSection('complaintsSection')">
+        <img src="https://img.icons8.com/color/96/000000/complaint.png" alt="Complaints"/>
+        <div class="dashboard-card-title">Complaints</div>
+        <div class="dashboard-card-desc">Submit or view complaints</div>
+      </div>
+      <div class="dashboard-card" onclick="showSection('suggestionsSection')">
+        <img src="https://img.icons8.com/color/96/000000/idea.png" alt="Suggestions"/>
+        <div class="dashboard-card-title">Suggestions</div>
+        <div class="dashboard-card-desc">Share or view suggestions</div>
+      </div>
+      <div class="dashboard-card" onclick="showSection('examSection')">
+        <img src="https://img.icons8.com/color/96/000000/test-passed.png" alt="Exam Schedule"/>
+        <div class="dashboard-card-title">Exam Schedule</div>
+        <div class="dashboard-card-desc">View or add exam schedules</div>
+      </div>
+      <div class="dashboard-card" onclick="showSection('eventsSection')">
+        <img src="https://img.icons8.com/color/96/000000/calendar--v1.png" alt="Events"/>
+        <div class="dashboard-card-title">Events Reminder</div>
+        <div class="dashboard-card-desc">Upcoming campus events</div>
+      </div>
+    </div>
+
+    <!-- Lost Items Section -->
+    <div class="section" id="lostItemsSection">
+      <div class="section-title">
+        <img src="https://img.icons8.com/color/48/000000/lost-and-found.png" alt="Lost Items"/>
+        Lost Items
+      </div>
+      <form id="reportLostItemForm">
+        <div class="input-row">
+          <input type="text" id="itemName" placeholder="Item name" required />
+          <input type="text" id="itemLocation" placeholder="Where was it lost?" required />
+        </div>
+        <div class="input-row">
+          <textarea id="itemDescription" placeholder="Description (optional)" rows="2"></textarea>
+        </div>
+        <button type="submit">Report Lost Item</button>
+      </form>
+      <div id="reportStatus"></div>
+      <div class="section-title" style="margin-top:2rem;font-size:1.1rem;">
+        <img src="https://img.icons8.com/color/48/000000/list.png" alt="List" style="width:22px;height:22px;"/>
+        Recent Lost Items
+      </div>
+      <ul id="lostItemsList"></ul>
+    </div>
+
+    <!-- Complaints Section -->
+    <div class="section" id="complaintsSection">
+      <div class="section-title">
+        <img src="https://img.icons8.com/color/48/000000/complaint.png" alt="Complaints"/>
+        Complaints
+      </div>
+      <form id="complaintForm">
+        <div class="input-row">
+          <input type="text" id="complaintTitle" placeholder="Complaint title" required />
+        </div>
+        <div class="input-row">
+          <textarea id="complaintText" placeholder="Describe your complaint" rows="2" required></textarea>
+        </div>
+        <button type="submit">Submit Complaint</button>
+      </form>
+      <div id="complaintStatus"></div>
+      <div class="section-title" style="margin-top:2rem;font-size:1.1rem;">
+        <img src="https://img.icons8.com/color/48/000000/list.png" alt="List" style="width:22px;height:22px;"/>
+        Previous Complaints
+      </div>
+      <ul class="history-list" id="complaintsList"></ul>
+    </div>
+
+    <!-- Suggestions Section -->
+    <div class="section" id="suggestionsSection">
+      <div class="section-title">
+        <img src="https://img.icons8.com/color/48/000000/idea.png" alt="Suggestions"/>
+        Suggestions
+      </div>
+      <form id="suggestionForm">
+        <div class="input-row">
+          <input type="text" id="suggestionTitle" placeholder="Suggestion title" required />
+        </div>
+        <div class="input-row">
+          <textarea id="suggestionText" placeholder="Share your suggestion" rows="2" required></textarea>
+        </div>
+        <button type="submit">Submit Suggestion</button>
+      </form>
+      <div id="suggestionStatus"></div>
+      <div class="section-title" style="margin-top:2rem;font-size:1.1rem;">
+        <img src="https://img.icons8.com/color/48/000000/list.png" alt="List" style="width:22px;height:22px;"/>
+        Previous Suggestions
+      </div>
+      <ul class="history-list" id="suggestionsList"></ul>
+    </div>
+
+    <!-- Exam Schedule Section -->
+    <div class="section" id="examSection">
+      <div class="section-title">
+        <img src="https://img.icons8.com/color/48/000000/test-passed.png" alt="Exam Schedule"/>
+        Exam Schedule
+      </div>
+      <form id="examForm">
+        <div class="input-row">
+          <input type="text" id="examTitle" placeholder="Exam Title" required />
+          <input type="date" id="examDate" required />
+        </div>
+        <div class="input-row">
+          <input type="text" id="examVenue" placeholder="Venue" required />
+        </div>
+        <button type="submit">Add Exam</button>
+      </form>
+      <div id="examStatus"></div>
+      <div class="section-title" style="margin-top:2rem;font-size:1.1rem;">
+        <img src="https://img.icons8.com/color/48/000000/list.png" alt="List" style="width:22px;height:22px;"/>
+        Upcoming Exams
+      </div>
+      <ul class="history-list" id="examList"></ul>
+    </div>
+
+    <!-- Events Section -->
+    <div class="section" id="eventsSection">
+      <div class="section-title">
+        <img src="https://img.icons8.com/color/48/000000/calendar--v1.png" alt="Events"/>
+        Events Reminder
+      </div>
+      <form id="eventForm">
+        <div class="input-row">
+          <input type="text" id="eventTitle" placeholder="Event Title" required />
+          <input type="date" id="eventDate" required />
+        </div>
+        <div class="input-row">
+          <input type="text" id="eventLocation" placeholder="Location" required />
+        </div>
+        <button type="submit">Add Event</button>
+      </form>
+      <div id="eventStatus"></div>
+      <div class="section-title" style="margin-top:2rem;font-size:1.1rem;">
+        <img src="https://img.icons8.com/color/48/000000/list.png" alt="List" style="width:22px;height:22px;"/>
+        Upcoming Events
+      </div>
+      <ul class="history-list" id="eventList"></ul>
+    </div>
+  </div>
+  <div class="footer">
+    <div>
+      <b>Campus Connect</b> &copy; 2025 &middot; Hosted by Pragati Engineering College, Surampalem
+    </div>
+    <div>
+      <a href="#">Help</a> &middot; <a href="#">Privacy</a> &middot; Contact: <a href="mailto:campusconnect@pragati.ac.in">campusconnect@pragati.ac.in</a>
+    </div>
+  </div>
+  <script>
+    // --- Fake Data ---
+    const fakeLostItems = [
+      { name: "Black Wallet", location: "Library, 2nd Floor", description: "Contains college ID and some cash. Lost on Aug 10." },
+      { name: "Blue Water Bottle", location: "Cafeteria", description: "Milton brand, left near the window seat." },
+      { name: "Physics Notebook", location: "Room 204", description: "Brown cover, lots of sticky notes inside." }
+    ];
+    const fakeComplaints = [
+      { title: "Broken Chair in Room 101", text: "One of the chairs is broken and unsafe.", date: "2025-08-10" },
+      { title: "WiFi not working", text: "No internet in hostel block B.", date: "2025-08-12" }
+    ];
+    const fakeSuggestions = [
+      { title: "More Water Coolers", text: "Install more water coolers in the main building.", date: "2025-08-09" },
+      { title: "Library Timings", text: "Extend library hours during exams.", date: "2025-08-11" }
+    ];
+    const fakeExams = [
+      { title: "Mathematics II", date: "2025-09-01", venue: "Exam Hall A" },
+      { title: "Physics Lab", date: "2025-09-03", venue: "Lab 2" }
+    ];
+    const fakeEvents = [
+      { title: "Tech Symposium", date: "2025-08-25", location: "Auditorium" },
+      { title: "Cultural Fest", date: "2025-09-05", location: "Open Grounds" }
+    ];
+
+    // --- Section Show/Hide Logic ---
+    function showSection(sectionId) {
+      // Hide dashboard grid and all sections
+      document.getElementById('dashboardGrid').style.display = sectionId === 'home' ? 'flex' : 'none';
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      if (sectionId !== 'home') {
+        document.getElementById(sectionId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    // Default: show dashboard grid
+    showSection('home');
+
+    // --- Lost Items ---
+    function renderLostItems() {
+      const lostItemsList = document.getElementById('lostItemsList');
+      lostItemsList.innerHTML = '';
+      fakeLostItems.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="item-title">${item.name}</span>
+          <span class="item-meta">Location: ${item.location}</span>
+          <span class="item-desc">${item.description}</span>
+        `;
+        lostItemsList.appendChild(li);
+      });
+    }
+    document.getElementById('reportLostItemForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('itemName').value.trim();
+      const location = document.getElementById('itemLocation').value.trim();
+      const description = document.getElementById('itemDescription').value.trim();
+      const reportStatus = document.getElementById('reportStatus');
+      reportStatus.textContent = '';
+      reportStatus.className = '';
+      if (!name || !location) {
+        reportStatus.textContent = 'Please fill in all required fields.';
+        reportStatus.className = 'error';
+        return;
+      }
+      fakeLostItems.unshift({ name, location, description });
+      renderLostItems();
+      reportStatus.textContent = 'Lost item reported successfully!';
+      reportStatus.className = 'success';
+      this.reset();
+    });
+
+    // --- Complaints ---
+    function renderComplaints() {
+      const complaintsList = document.getElementById('complaintsList');
+      complaintsList.innerHTML = '';
+      fakeComplaints.forEach(c => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${c.title}</b> <br>${c.text}<br><span style="font-size:0.93em;color:#888;">${c.date}</span>`;
+        complaintsList.appendChild(li);
+      });
+    }
+    document.getElementById('complaintForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('complaintTitle').value.trim();
+      const text = document.getElementById('complaintText').value.trim();
+      const complaintStatus = document.getElementById('complaintStatus');
+      complaintStatus.textContent = '';
+      complaintStatus.className = '';
+      if (!title || !text) {
+        complaintStatus.textContent = 'Please fill in all required fields.';
+        complaintStatus.className = 'error';
+        return;
+      }
+      fakeComplaints.unshift({ title, text, date: new Date().toISOString().slice(0,10) });
+      renderComplaints();
+      complaintStatus.textContent = 'Complaint submitted successfully!';
+      complaintStatus.className = 'success';
+      this.reset();
+    });
+
+    // --- Suggestions ---
+    function renderSuggestions() {
+      const suggestionsList = document.getElementById('suggestionsList');
+      suggestionsList.innerHTML = '';
+      fakeSuggestions.forEach(s => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${s.title}</b> <br>${s.text}<br><span style="font-size:0.93em;color:#888;">${s.date}</span>`;
+        suggestionsList.appendChild(li);
+      });
+    }
+    document.getElementById('suggestionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('suggestionTitle').value.trim();
+      const text = document.getElementById('suggestionText').value.trim();
+      const suggestionStatus = document.getElementById('suggestionStatus');
+      suggestionStatus.textContent = '';
+      suggestionStatus.className = '';
+      if (!title || !text) {
+        suggestionStatus.textContent = 'Please fill in all required fields.';
+        suggestionStatus.className = 'error';
+        return;
+      }
+      fakeSuggestions.unshift({ title, text, date: new Date().toISOString().slice(0,10) });
+      renderSuggestions();
+      suggestionStatus.textContent = 'Suggestion submitted successfully!';
+      suggestionStatus.className = 'success';
+      this.reset();
+    });
+
+    // --- Exam Schedule ---
+    function renderExams() {
+      const examList = document.getElementById('examList');
+      examList.innerHTML = '';
+      fakeExams.forEach(exam => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${exam.title}</b> <br>Date: ${new Date(exam.date).toLocaleDateString()} | Venue: ${exam.venue}`;
+        examList.appendChild(li);
+      });
+    }
+    document.getElementById('examForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('examTitle').value.trim();
+      const date = document.getElementById('examDate').value;
+      const venue = document.getElementById('examVenue').value.trim();
+      const examStatus = document.getElementById('examStatus');
+      examStatus.textContent = '';
+      examStatus.className = '';
+      if (!title || !date || !venue) {
+        examStatus.textContent = 'Please fill in all required fields.';
+        examStatus.className = 'error';
+        return;
+      }
+      fakeExams.unshift({ title, date, venue });
+      renderExams();
+      examStatus.textContent = 'Exam added successfully!';
+      examStatus.className = 'success';
+      this.reset();
+    });
+
+    // --- Events ---
+    function renderEvents() {
+      const eventList = document.getElementById('eventList');
+      eventList.innerHTML = '';
+      fakeEvents.forEach(event => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${event.title}</b> <br>Date: ${new Date(event.date).toLocaleDateString()} | Location: ${event.location}`;
+        eventList.appendChild(li);
+      });
+    }
+    document.getElementById('eventForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('eventTitle').value.trim();
+      const date = document.getElementById('eventDate').value;
+      const location = document.getElementById('eventLocation').value.trim();
+      const eventStatus = document.getElementById('eventStatus');
+      eventStatus.textContent = '';
+      eventStatus.className = '';
+      if (!title || !date || !location) {
+        eventStatus.textContent = 'Please fill in all required fields.';
+        eventStatus.className = 'error';
+        return;
+      }
+      fakeEvents.unshift({ title, date, location });
+      renderEvents();
+      eventStatus.textContent = 'Event added successfully!';
+      eventStatus.className = 'success';
+      this.reset();
+    });
+
+    // --- Initial Render ---
+    renderLostItems();
+    renderComplaints();
+    renderSuggestions();
+    renderExams();
+    renderEvents();
+
+    // --- Menu Icon (Sidebar) Logic (optional, for future expansion) ---
+    // You can add sidebar logic here if you want a sidebar menu
+
+  </script>
+</body>
+</html>
